@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+
+# OpenStack credentials
+CloudComp15-openrc.sh
+*.pem
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

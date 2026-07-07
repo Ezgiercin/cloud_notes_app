@@ -1,0 +1,13 @@
+#cloud-config
+package_update: true
+
+packages:
+  - docker.io
+  - git
+
+runcmd:
+  - systemctl enable docker
+  - systemctl start docker
+  - rm -rf /opt/cloud_notes_app
+  - git clone https://github.com/Ezgiercin/cloud_notes_app.git /opt/cloud_notes_app
+  - cd /opt/cloud_notes_app && bash scripts/deploy.sh

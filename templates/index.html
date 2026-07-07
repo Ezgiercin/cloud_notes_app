@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud Notes App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Cloud Notes App</h1>
+    <p class="subtitle">A simple stateless web app for cloud deployment.</p>
+
+    <form action="/add" method="POST" class="note-form">
+        <input type="text" name="note" placeholder="Write a note..." required>
+        <button type="submit">Add Note</button>
+    </form>
+
+    <div class="notes">
+        {% if notes %}
+            {% for note in notes %}
+                <div class="note-card">
+                    <div>
+                        <p>{{ note.text }}</p>
+                        <small>{{ note.created_at }}</small>
+                    </div>
+
+                    <form action="/delete/{{ note.id }}" method="POST">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No notes yet. Add your first note.</p>
+        {% endif %}
+    </div>
+
+    <p class="server-info">
+        Served by instance: <strong>{{ hostname }}</strong>
+    </p>
+</div>
+
+</body>
+</html>
