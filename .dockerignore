@@ -2,6 +2,9 @@ venv/
 .venv/
 __pycache__/
 *.pyc
-.dist/
+
 .git/
 .vscode/
+
+terraform/
+dist/

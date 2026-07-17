@@ -19,3 +19,14 @@ CloudComp15-openrc.sh
 # OS files
 .DS_Store
 Thumbs.db
+
+# Terraform crash logs
+crash.log
+
+# Terraform variable files (ileride kullanırsan)
+terraform/*.tfvars
+terraform/*.auto.tfvars
+
+# Environment files
+.env
+*.env

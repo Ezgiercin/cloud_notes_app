@@ -1,0 +1,28 @@
+#cloud-config
+package_update: true
+
+packages:
+  - docker.io
+  - git
+
+write_files:
+  - path: /etc/cloud-notes/openstack.env
+    owner: root:root
+    permissions: "0600"
+    content: |
+      OS_AUTH_URL=${auth_url}
+      OS_AUTH_TYPE=v3applicationcredential
+      OS_APPLICATION_CREDENTIAL_ID=${application_credential_id}
+      OS_APPLICATION_CREDENTIAL_SECRET=${application_credential_secret}
+      OS_REGION_NAME=${region_name}
+      OS_INTERFACE=public
+      OS_IDENTITY_API_VERSION=3
+      OS_INSECURE=true
+      SWIFT_CONTAINER_NAME=${container_name}
+
+runcmd:
+  - systemctl enable docker
+  - systemctl start docker
+  - rm -rf /opt/cloud_notes_app
+  - git clone https://github.com/Ezgiercin/cloud_notes_app.git /opt/cloud_notes_app
+  - cd /opt/cloud_notes_app && bash scripts/deploy.sh
